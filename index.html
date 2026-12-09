@@ -3,34 +3,59 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <script>
+      let savedTheme;
+      try {
+        savedTheme = localStorage.getItem("theme");
+      } catch {
+        // Theme switching also works when browser storage is unavailable.
+      }
+      const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+      ).matches;
+      document.documentElement.classList.toggle(
+        "dark-theme",
+        savedTheme === "dark" || (savedTheme !== "light" && prefersDark)
+      );
+    </script>
     <meta
       name="description"
       content="Jiawen Zhu's academic homepage for data visualization, visual analytics, and human-computer interaction."
     />
     <link
       rel="preload"
-      href="/src/assets/fonts/Inter-VariableFont_opsz,wght.woff2"
+      href="/src/assets/fonts/Inter-latin.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="/src/assets/fonts/Yaldevi-VariableFont_wght.woff2"
+      href="/src/assets/fonts/Yaldevi-latin.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="/src/assets/fonts/Carattere-Regular.woff2"
+      href="/src/assets/fonts/Carattere-latin.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <link rel="preload" href="/photo-avatar.webp" as="image" type="image/webp" />
-    <link rel="preload" href="/dynamic_tmoe.webp" as="image" type="image/webp" />
-    <link rel="icon" href="/favicon.ico?v=20260607" type="image/png" />
+    <link
+      rel="preload"
+      href="/photo-avatar.webp"
+      as="image"
+      type="image/webp"
+    />
+    <link
+      rel="icon"
+      href="/favicon.ico?v=20261209"
+      type="image/x-icon"
+      sizes="16x16 32x32 48x48"
+    />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <title>Jiawen Zhu</title>
   </head>
   <body>

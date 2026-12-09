@@ -1,6 +1,7 @@
 <template>
   <section class="publication-container" aria-labelledby="publication-title">
     <h2 id="publication-title" class="section-title">Publications</h2>
+    <p class="publication-note">* Corresponding author</p>
     <div class="publication-content">
       <article
         v-for="publication in publications"
@@ -8,18 +9,35 @@
         class="publication-item"
       >
         <figure class="publication-image">
-          <img
-            :src="publication.image"
-            :alt="`${publication.title} thumbnail`"
-            width="1600"
-            height="724"
-            loading="eager"
-            decoding="async"
-            fetchpriority="high"
-          />
+          <a
+            :href="publication.paperHref"
+            :aria-label="`Read ${publication.title}`"
+            class="publication-image-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              :src="publication.image"
+              :srcset="publication.imageSrcset"
+              sizes="(max-width: 400px) calc(100vw - 2rem), (max-width: 760px) 92vw, 23rem"
+              :alt="`${publication.title} thumbnail`"
+              :width="publication.imageWidth"
+              :height="publication.imageHeight"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
         </figure>
         <div class="publication-info">
-          <h3 class="pub-title">{{ publication.title }}</h3>
+          <h3 class="pub-title">
+            <a
+              :href="publication.paperHref"
+              class="pub-title-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              >{{ publication.title }}</a
+            >
+          </h3>
           <p class="pub-authors">
             <template
               v-for="(author, index) in publication.authors"
@@ -61,6 +79,7 @@
               <img
                 :src="link.icon"
                 class="link-icon"
+                :class="{ 'monochrome-icon': link.label === 'Code' }"
                 alt=""
                 aria-hidden="true"
               />
@@ -117,6 +136,12 @@ export default defineComponent({
   gap: 1.5rem;
 }
 
+.publication-note {
+  margin: -0.4rem 0 1.2rem;
+  font-size: var(--font-size-detail);
+  color: var(--text-secondary);
+}
+
 .publication-item {
   display: grid;
   grid-template-columns: minmax(16rem, 23rem) 1fr;
@@ -132,6 +157,22 @@ export default defineComponent({
   overflow: hidden;
   border: 1px solid var(--border-color);
   border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.publication-image-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.publication-image-link:hover {
+  opacity: 0.85;
+}
+
+.publication-image-link:focus-visible {
+  outline: 3px solid var(--highlight-blue);
+  outline-offset: -3px;
 }
 
 .publication-image img {
@@ -163,6 +204,23 @@ export default defineComponent({
   font-size: var(--font-size-byline);
   color: var(--text-primary);
   line-height: 1.5;
+}
+
+.pub-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pub-title-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.pub-title-link:focus-visible,
+.link-item:focus-visible {
+  outline: 2px solid var(--highlight-blue);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 .pub-author {

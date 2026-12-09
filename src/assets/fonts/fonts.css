@@ -3,7 +3,7 @@
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url(./Inter-VariableFont_opsz,wght.woff2) format("woff2");
+  src: url(./Inter-latin.woff2) format("woff2");
 }
 
 @font-face {
@@ -11,7 +11,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(./Carattere-Regular.woff2) format("woff2");
+  src: url(./Carattere-latin.woff2) format("woff2");
 }
 
 @font-face {
@@ -19,7 +19,7 @@
   font-style: normal;
   font-weight: 200 700;
   font-display: swap;
-  src: url(./Yaldevi-VariableFont_wght.woff2) format("woff2");
+  src: url(./Yaldevi-latin.woff2) format("woff2");
 }
 
 @font-face {
@@ -27,7 +27,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(./AbhayaLibre-Regular.woff2) format("woff2");
+  src: url(./AbhayaLibre-Regular-latin.woff2) format("woff2");
 }
 
 @font-face {
@@ -35,7 +35,7 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url(./AbhayaLibre-SemiBold.woff2) format("woff2");
+  src: url(./AbhayaLibre-SemiBold-latin.woff2) format("woff2");
 }
 
 @font-face {
@@ -43,5 +43,5 @@
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url(./Roboto-VariableFont_wdth\,wght.woff2) format("woff2");
+  src: url(./Roboto-latin.woff2) format("woff2");
 }

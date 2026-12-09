@@ -1,18 +1,18 @@
 <template>
-  <header class="site-header">
+  <header ref="header" class="site-header">
     <div class="left-section">
       <a class="name" href="#about" @click="setActiveSection('about')">
         Jiawen Zhu
       </a>
     </div>
     <nav class="right-section" aria-label="Primary navigation">
-      <div class="breadcrumb" role="list">
+      <div class="breadcrumb">
         <a
           v-for="item in navItems"
           :key="item.id"
           :class="{ active: activeSection === item.id }"
           :href="`#${item.id}`"
-          role="listitem"
+          :aria-current="activeSection === item.id ? 'location' : undefined"
           @click="setActiveSection(item.id)"
           >{{ item.label }}</a
         >
@@ -24,7 +24,12 @@
           :aria-label="themeLabel"
           @click="toggleTheme"
         >
-          <img :src="themeIcon" class="theme-icon" alt="" aria-hidden="true" />
+          <img
+            :src="themeIcon"
+            class="theme-icon monochrome-icon"
+            alt=""
+            aria-hidden="true"
+          />
         </button>
       </div>
     </nav>
@@ -40,17 +45,24 @@ import { navItems, type SectionId } from "@/data/profile";
 export default defineComponent({
   name: "PageHead",
   setup() {
+    const header = ref<HTMLElement | null>(null);
     const activeSection = ref<SectionId>("about");
     const isDarkTheme = ref(false);
-    let isManualClick = false;
+    let pendingSection: SectionId | null = null;
     let animationFrame = 0;
+    let settleTimer: number | undefined;
+    let headerObserver: ResizeObserver | undefined;
 
     const applyTheme = () => {
       document.documentElement.classList.toggle(
         "dark-theme",
         isDarkTheme.value
       );
-      localStorage.setItem("theme", isDarkTheme.value ? "dark" : "light");
+      try {
+        localStorage.setItem("theme", isDarkTheme.value ? "dark" : "light");
+      } catch {
+        // Theme switching still works when browser storage is unavailable.
+      }
     };
 
     const toggleTheme = () => {
@@ -58,31 +70,53 @@ export default defineComponent({
       applyTheme();
     };
 
-    const setActiveSection = (section: SectionId) => {
-      activeSection.value = section;
-      isManualClick = true;
-      setTimeout(() => {
-        isManualClick = false;
-      }, 400);
+    const checkScroll = () => {
+      if (pendingSection) return;
+
+      const sections = navItems.flatMap(({ id }) => {
+        const element = document.getElementById(id);
+        return element ? [{ id, element }] : [];
+      });
+      if (!sections.length) return;
+
+      const page = document.documentElement;
+      if (
+        window.scrollY > 0 &&
+        window.scrollY + page.clientHeight >= page.scrollHeight - 1
+      ) {
+        activeSection.value = sections[sections.length - 1].id;
+        return;
+      }
+
+      const headerBottom = header.value?.getBoundingClientRect().bottom ?? 0;
+      let currentSection = sections[0].id;
+      for (const { id, element } of sections) {
+        // Use the same offset as native anchor scrolling at every breakpoint.
+        const anchorOffset =
+          Number.parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
+        const sectionTop = element.getBoundingClientRect().top;
+        if (sectionTop > Math.max(headerBottom, anchorOffset) + 1) break;
+        currentSection = id;
+      }
+      activeSection.value = currentSection;
     };
 
-    const checkScroll = () => {
-      if (isManualClick) return;
+    const updateAfterScrollSettles = () => {
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(() => {
+        pendingSection = null;
+        checkScroll();
+      }, 150);
+    };
 
-      const headerOffset = window.innerHeight * 0.061 + 16;
-      for (const { id } of navItems) {
-        const element = document.getElementById(id);
-        if (!element) continue;
-
-        const rect = element.getBoundingClientRect();
-        if (rect.top <= headerOffset && rect.bottom >= headerOffset) {
-          activeSection.value = id;
-          break;
-        }
-      }
+    const setActiveSection = (section: SectionId) => {
+      activeSection.value = section;
+      pendingSection = section;
+      updateAfterScrollSettles();
     };
 
     const onScroll = () => {
+      if (pendingSection) updateAfterScrollSettles();
       if (animationFrame) return;
       animationFrame = window.requestAnimationFrame(() => {
         animationFrame = 0;
@@ -90,15 +124,36 @@ export default defineComponent({
       });
     };
 
+    const onResize = () => {
+      window.clearTimeout(settleTimer);
+      pendingSection = null;
+      onScroll();
+    };
+
+    const onHashChange = () => {
+      const section = navItems.find(({ id }) => `#${id}` === location.hash);
+      if (section) setActiveSection(section.id);
+      else onResize();
+    };
+
     onMounted(() => {
-      isDarkTheme.value = localStorage.getItem("theme") === "dark";
-      applyTheme();
+      // index.html restores the saved theme before the first paint.
+      isDarkTheme.value =
+        document.documentElement.classList.contains("dark-theme");
       window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onResize);
+      window.addEventListener("hashchange", onHashChange);
+      headerObserver = new ResizeObserver(onResize);
+      if (header.value) headerObserver.observe(header.value);
       checkScroll();
     });
 
     onUnmounted(() => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("hashchange", onHashChange);
+      headerObserver?.disconnect();
+      window.clearTimeout(settleTimer);
       if (animationFrame) {
         window.cancelAnimationFrame(animationFrame);
       }
@@ -113,6 +168,7 @@ export default defineComponent({
 
     return {
       activeSection,
+      header,
       navItems,
       setActiveSection,
       themeIcon,
@@ -165,10 +221,11 @@ export default defineComponent({
   color: var(--text-muted);
   position: relative;
   transition: color 0.2s ease;
-  font-weight: 300;
+  font-weight: 400;
 }
 
-.breadcrumb a.active {
+.breadcrumb a.active,
+.breadcrumb a:hover {
   color: var(--text-primary);
   font-weight: 500;
 }

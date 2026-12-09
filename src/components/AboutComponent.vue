@@ -14,7 +14,11 @@
       <div class="intro">
         <span class="en">Hello!&nbsp;&nbsp;I'm {{ profile.name }}</span>
         <span class="cn">({{ profile.chineseName }})</span>
-        <img :src="profile.logo" alt="Zhejiang University" class="logo" />
+        <img
+          :src="profile.logo"
+          alt="Zhejiang University"
+          class="logo monochrome-icon"
+        />
       </div>
       <p class="identity">
         {{ profile.affiliation.role }}
@@ -57,6 +61,9 @@
             :src="link.icon"
             :alt="`${link.label} icon`"
             class="connect-icon"
+            :class="{
+              'monochrome-icon': link.label === 'GitHub' || link.label === 'X',
+            }"
           />
         </component>
       </div>

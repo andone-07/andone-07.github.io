@@ -30,6 +30,7 @@ export interface NewsItem {
   date: string;
   content: string;
   highlights: string[];
+  links?: { label: string; href: string }[];
 }
 
 export interface PublicationLink {
@@ -40,6 +41,7 @@ export interface PublicationLink {
 
 export interface Publication {
   title: string;
+  paperHref: string;
   authors: string[];
   highlightedAuthors: string[];
   correspondingAuthors: string[];
@@ -47,6 +49,9 @@ export interface Publication {
   venue: string;
   year: string;
   image: string;
+  imageWidth: number;
+  imageHeight: number;
+  imageSrcset?: string;
   links: PublicationLink[];
 }
 
@@ -120,12 +125,23 @@ export const newsItems: NewsItem[] = [
       "POEM: Phase-Aware SO(2) Feature Rotation for Time Series Forecasting Under Periodicity Drift",
       "AAAI 2027",
     ],
+    links: [
+      {
+        label:
+          "POEM: Phase-Aware SO(2) Feature Rotation for Time Series Forecasting Under Periodicity Drift",
+        href: "https://arxiv.org/abs/2608.03630",
+      },
+    ],
   },
   {
     date: "2026.07",
     content:
       "Our papers SKILL-KD and MerchantBench are now available on arXiv.",
     highlights: ["SKILL-KD", "MerchantBench"],
+    links: [
+      { label: "SKILL-KD", href: "https://arxiv.org/abs/2607.28048" },
+      { label: "MerchantBench", href: "https://arxiv.org/abs/2607.28956" },
+    ],
   },
   {
     date: "2026.05",
@@ -134,6 +150,13 @@ export const newsItems: NewsItem[] = [
     highlights: [
       "ICML 2026",
       "Dynamic TMoE: A Drift-Aware Dynamic Mixture of Experts Framework for Non-Stationary Time Series Forecasting",
+    ],
+    links: [
+      {
+        label:
+          "Dynamic TMoE: A Drift-Aware Dynamic Mixture of Experts Framework for Non-Stationary Time Series Forecasting",
+        href: "https://openreview.net/forum?id=JabkBcaoa9",
+      },
     ],
   },
   {
@@ -158,6 +181,7 @@ export const publications: Publication[] = [
   {
     title:
       "POEM: Phase-Aware SO(2) Feature Rotation for Time Series Forecasting Under Periodicity Drift",
+    paperHref: "https://arxiv.org/abs/2608.03630",
     authors: [
       "Jiawen Zhu",
       "Shuhan Liu",
@@ -170,7 +194,12 @@ export const publications: Publication[] = [
     venueTag: "AAAI'27",
     venue: "AAAI Conference on Artificial Intelligence",
     year: "2027",
-    image: `${import.meta.env.BASE_URL}poem.png`,
+    image: `${import.meta.env.BASE_URL}poem-800.webp`,
+    imageWidth: 1600,
+    imageHeight: 883,
+    imageSrcset: `${import.meta.env.BASE_URL}poem-800.webp 800w, ${
+      import.meta.env.BASE_URL
+    }poem-1600.webp 1600w`,
     links: [
       {
         label: "Paper",
@@ -186,6 +215,7 @@ export const publications: Publication[] = [
   },
   {
     title: "SKILL-KD: Contrastive Skill Distillation for LLM Agents",
+    paperHref: "https://arxiv.org/abs/2607.28048",
     authors: [
       "Qiming Shi",
       "Yibo Dou",
@@ -201,7 +231,12 @@ export const publications: Publication[] = [
     venueTag: "arXiv",
     venue: "Preprint",
     year: "2026",
-    image: `${import.meta.env.BASE_URL}skill-kd.png`,
+    image: `${import.meta.env.BASE_URL}skill-kd-800.webp`,
+    imageWidth: 1600,
+    imageHeight: 812,
+    imageSrcset: `${import.meta.env.BASE_URL}skill-kd-800.webp 800w, ${
+      import.meta.env.BASE_URL
+    }skill-kd-1600.webp 1600w`,
     links: [
       {
         label: "Paper",
@@ -218,6 +253,7 @@ export const publications: Publication[] = [
   {
     title:
       "MerchantBench: Benchmarking LLM Agents for Long-Term Coherence in E-Commerce Operations",
+    paperHref: "https://arxiv.org/abs/2607.28956",
     authors: [
       "Qiming Shi",
       "Yulong Tao",
@@ -239,6 +275,8 @@ export const publications: Publication[] = [
     venue: "Preprint",
     year: "2026",
     image: `${import.meta.env.BASE_URL}merchantbench.svg`,
+    imageWidth: 1280,
+    imageHeight: 720,
     links: [
       {
         label: "Paper",
@@ -260,13 +298,19 @@ export const publications: Publication[] = [
   {
     title:
       "Dynamic TMoE: A Drift-Aware Dynamic Mixture of Experts Framework for Non-Stationary Time Series Forecasting",
+    paperHref: "https://openreview.net/forum?id=JabkBcaoa9",
     authors: ["Jiawen Zhu", "Shuhan Liu", "Di Weng", "Yingcai Wu"],
     highlightedAuthors: ["Jiawen Zhu"],
     correspondingAuthors: ["Di Weng"],
     venueTag: "ICML'26",
     venue: "Forty-Third International Conference on Machine Learning",
     year: "2026",
-    image: `${import.meta.env.BASE_URL}dynamic_tmoe.webp`,
+    image: `${import.meta.env.BASE_URL}dynamic-tmoe-800.webp`,
+    imageWidth: 1600,
+    imageHeight: 724,
+    imageSrcset: `${import.meta.env.BASE_URL}dynamic-tmoe-800.webp 800w, ${
+      import.meta.env.BASE_URL
+    }dynamic-tmoe-1600.webp 1600w`,
     links: [
       {
         label: "Paper",
@@ -282,6 +326,8 @@ export const publications: Publication[] = [
   },
   {
     title: "RuleScope: Semantic-aware Authoring of Data Validation Rules.",
+    paperHref:
+      "https://www.researchgate.net/publication/405306489_RuleScope_Semantic-aware_Authoring_of_Data_Validation_Rules",
     authors: [
       "Zhongsu Luo",
       "Di Weng",
@@ -299,12 +345,17 @@ export const publications: Publication[] = [
     venueTag: "TVCG",
     venue: "IEEE Transactions on Visualization and Computer Graphics",
     year: "2026",
-    image: `${import.meta.env.BASE_URL}watchtower.jpg`,
+    image: `${import.meta.env.BASE_URL}watchtower-800.webp`,
+    imageWidth: 1600,
+    imageHeight: 908,
+    imageSrcset: `${import.meta.env.BASE_URL}watchtower-800.webp 800w, ${
+      import.meta.env.BASE_URL
+    }watchtower-1600.webp 1600w`,
     links: [
       {
         label: "Paper",
         icon: pdfIcon,
-        href: "https://www.researchgate.net/publication/405306489_RuleScope_Semantic-aware_Authoring_of_Data_Validation_Rules?_tp=eyJjb250ZXh0Ijp7InBhZ2UiOiJzY2llbnRpZmljQ29udHJpYnV0aW9ucyIsInByZXZpb3VzUGFnZSI6bnVsbH19",
+        href: "https://www.researchgate.net/publication/405306489_RuleScope_Semantic-aware_Authoring_of_Data_Validation_Rules",
       },
     ],
   },

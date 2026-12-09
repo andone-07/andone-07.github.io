@@ -14,7 +14,7 @@
   --surface-muted: #eef4fb;
   --text-primary: #111827;
   --text-secondary: #4b5563;
-  --text-muted: #8a94a6;
+  --text-muted: #64748b;
   --border-color: #d9e2ec;
   --highlight-blue: #2171b5;
   --highlight-orange: #d95f0e;
@@ -22,6 +22,7 @@
   --button-hover-bg: #e9f0f8;
   --theme-button-bg: transparent;
   --theme-button-border: transparent;
+  --monochrome-icon-filter: none;
 }
 
 :root.dark-theme {
@@ -36,8 +37,13 @@
   --highlight-orange: #ff9f68;
   --card-bg: #1f2d42;
   --button-hover-bg: #243247;
-  --theme-button-bg: #ffffff;
-  --theme-button-border: #ffffff;
+  --theme-button-bg: transparent;
+  --theme-button-border: transparent;
+  --monochrome-icon-filter: brightness(0) invert(1);
+}
+
+.monochrome-icon {
+  filter: var(--monochrome-icon-filter);
 }
 
 /* Keep desktop text readable independently of the browser window height. */
