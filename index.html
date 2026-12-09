@@ -3,37 +3,62 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <script>
+      let savedTheme;
+      try {
+        savedTheme = localStorage.getItem("theme");
+      } catch {
+        // Theme switching also works when browser storage is unavailable.
+      }
+      const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+      ).matches;
+      document.documentElement.classList.toggle(
+        "dark-theme",
+        savedTheme === "dark" || (savedTheme !== "light" && prefersDark)
+      );
+    </script>
     <meta
       name="description"
       content="Jiawen Zhu's academic homepage for data visualization, visual analytics, and human-computer interaction."
     />
     <link
       rel="preload"
-      href="/assets/Inter-VariableFont_opsz_wght-CFWWhfEz.woff2"
+      href="/assets/Inter-latin-CfgOX66O.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="/assets/Yaldevi-VariableFont_wght-9r_RbL3l.woff2"
+      href="/assets/Yaldevi-latin-Bmbvm8l2.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="/assets/Carattere-Regular-BSxc9AF2.woff2"
+      href="/assets/Carattere-latin-CO6U-wh2.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <link rel="preload" href="/photo-avatar.webp" as="image" type="image/webp" />
-    <link rel="preload" href="/dynamic_tmoe.webp" as="image" type="image/webp" />
-    <link rel="icon" href="/favicon.ico?v=20260607" type="image/png" />
+    <link
+      rel="preload"
+      href="/photo-avatar.webp"
+      as="image"
+      type="image/webp"
+    />
+    <link
+      rel="icon"
+      href="/favicon.ico?v=20261209"
+      type="image/x-icon"
+      sizes="16x16 32x32 48x48"
+    />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <title>Jiawen Zhu</title>
-    <script type="module" crossorigin src="/assets/index-DNIt8E0e.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-kzpa2sFZ.css">
+    <script type="module" crossorigin src="/assets/index-B-FSz47k.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DBPCte0G.css">
   </head>
   <body>
     <noscript>
