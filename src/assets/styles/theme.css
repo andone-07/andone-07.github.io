@@ -1,5 +1,14 @@
 :root {
   --header-height: 6.1vh;
+  --font-size-body: clamp(1rem, 1.8vh, 1.15rem);
+  --font-size-profile: clamp(1rem, 2vh, 1.22rem);
+  --font-size-byline: clamp(1rem, 2vh, 1.22rem);
+  --font-size-detail: clamp(0.95rem, 1.8vh, 1.1rem);
+  --font-size-paper-title: clamp(1.12rem, 2.1vh, 1.35rem);
+  --font-size-section-title: clamp(1.6rem, 3vh, 2rem);
+  --font-size-greeting: clamp(1.35rem, 2.8vh, 1.8rem);
+  --font-size-navigation: clamp(0.95rem, 2.1vh, 1.2rem);
+  --font-size-brand: clamp(1.6rem, 3vh, 2.3rem);
   --bg-primary: #f7fbff;
   --section-bg: #f7fbff;
   --surface-muted: #eef4fb;
@@ -29,6 +38,21 @@
   --button-hover-bg: #243247;
   --theme-button-bg: #ffffff;
   --theme-button-border: #ffffff;
+}
+
+/* Keep desktop text readable independently of the browser window height. */
+@media (min-width: 761px) {
+  :root {
+    --font-size-body: 1.25rem;
+    --font-size-profile: 1.25rem;
+    --font-size-byline: 1.375rem;
+    --font-size-detail: 1.125rem;
+    --font-size-paper-title: 1.5rem;
+    --font-size-section-title: 2.25rem;
+    --font-size-greeting: 2rem;
+    --font-size-navigation: 1.25rem;
+    --font-size-brand: 2.3rem;
+  }
 }
 
 @media (max-width: 640px) {

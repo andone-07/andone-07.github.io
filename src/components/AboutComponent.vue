@@ -118,7 +118,7 @@ export default defineComponent({
   margin-bottom: 0.65rem;
   font-family: "Yaldevi", "Noto Serif SC", "Source Han Serif SC", "Songti SC",
     serif;
-  font-size: clamp(1.35rem, 2.8vh, 1.8rem);
+  font-size: var(--font-size-greeting);
 }
 
 .en {
@@ -131,7 +131,7 @@ export default defineComponent({
 .identity,
 .direction {
   font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
-  font-size: clamp(1rem, 2vh, 1.22rem);
+  font-size: var(--font-size-profile);
   font-weight: 400;
   color: var(--text-primary);
 }

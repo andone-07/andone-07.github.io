@@ -26,9 +26,10 @@
               :key="author"
             >
               <span
+                class="pub-author"
                 :class="{ 'author-myself': isHighlighted(publication, author) }"
               >
-                {{ author }}
+                <span>{{ author }}</span>
                 <sup
                   v-if="isCorrespondingAuthor(publication, author)"
                   class="corresponding-author-mark"
@@ -104,7 +105,7 @@ export default defineComponent({
 
 .section-title {
   font-family: "Abhaya Libre", Georgia, serif;
-  font-size: clamp(1.6rem, 3vh, 2rem);
+  font-size: var(--font-size-section-title);
   font-weight: 600;
   margin: 0 0 1.2rem;
   color: var(--text-primary);
@@ -127,7 +128,7 @@ export default defineComponent({
   width: 100%;
   aspect-ratio: 16 / 9;
   margin: 0;
-  background-color: var(--surface-muted);
+  background-color: #fff;
   overflow: hidden;
   border: 1px solid var(--border-color);
   border-radius: 6px;
@@ -150,7 +151,7 @@ export default defineComponent({
 .pub-title {
   margin: 0;
   font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
-  font-size: clamp(1.12rem, 2.1vh, 1.35rem);
+  font-size: var(--font-size-paper-title);
   font-weight: 800;
   color: var(--text-primary);
   line-height: 1.35;
@@ -159,9 +160,13 @@ export default defineComponent({
 .pub-authors {
   margin: 0;
   font-family: "Abhaya Libre", Georgia, serif;
-  font-size: clamp(1rem, 2vh, 1.22rem);
+  font-size: var(--font-size-byline);
   color: var(--text-primary);
   line-height: 1.5;
+}
+
+.pub-author {
+  white-space: nowrap;
 }
 
 .author-myself {
@@ -173,7 +178,8 @@ export default defineComponent({
 .corresponding-author-mark {
   font-size: 0.75em;
   line-height: 0;
-  margin-left: 0.05em;
+  margin-left: 0;
+  vertical-align: baseline;
   position: relative;
   top: -0.35em;
 }
@@ -181,7 +187,7 @@ export default defineComponent({
 .pub-venue {
   margin: 0;
   font-family: "Roboto", "Inter", sans-serif;
-  font-size: clamp(0.95rem, 1.8vh, 1.1rem);
+  font-size: var(--font-size-detail);
   color: var(--text-secondary);
   display: flex;
   align-items: center;
@@ -212,7 +218,7 @@ export default defineComponent({
 
 .link-item {
   font-family: "Roboto", "Inter", sans-serif;
-  font-size: clamp(0.95rem, 1.8vh, 1.1rem);
+  font-size: var(--font-size-detail);
   color: var(--text-primary);
   text-decoration: none;
 }

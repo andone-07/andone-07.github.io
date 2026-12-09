@@ -68,7 +68,7 @@ export default defineComponent({
 
 .section-title {
   font-family: "Abhaya Libre", Georgia, serif;
-  font-size: clamp(1.6rem, 3vh, 2rem);
+  font-size: var(--font-size-section-title);
   font-weight: 600;
   margin: 0 0 1.2rem;
   color: var(--text-primary);
@@ -89,7 +89,7 @@ export default defineComponent({
 
 .news-item-time {
   font-family: "Abhaya Libre", Georgia, serif;
-  font-size: clamp(1rem, 2vh, 1.22rem);
+  font-size: var(--font-size-byline);
   font-weight: 600;
   color: var(--text-primary);
   white-space: nowrap;
@@ -98,7 +98,7 @@ export default defineComponent({
 .news-item-content {
   margin: 0;
   font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
-  font-size: clamp(1rem, 1.8vh, 1.15rem);
+  font-size: var(--font-size-body);
   color: var(--text-primary);
   line-height: 1.6;
 }

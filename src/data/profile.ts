@@ -1,6 +1,7 @@
 import bilibiliIcon from "@/assets/icons/bilibili.svg";
 import emailIcon from "@/assets/icons/email.svg";
 import githubIcon from "@/assets/icons/github.svg";
+import huggingFaceIcon from "@/assets/icons/huggingface.svg";
 import googleIcon from "@/assets/icons/google.svg";
 import timeIcon from "@/assets/icons/time_series.svg";
 import pdfIcon from "@/assets/icons/pdf.svg";
@@ -109,6 +110,21 @@ export const introduction = {
 
 export const newsItems: NewsItem[] = [
   {
+    date: "2026.12",
+    content:
+      "Our paper POEM: Phase-Aware SO(2) Feature Rotation for Time Series Forecasting Under Periodicity Drift has been accepted to AAAI 2027!",
+    highlights: [
+      "POEM: Phase-Aware SO(2) Feature Rotation for Time Series Forecasting Under Periodicity Drift",
+      "AAAI 2027",
+    ],
+  },
+  {
+    date: "2026.07",
+    content:
+      "Our papers SKILL-KD and MerchantBench are now available on arXiv.",
+    highlights: ["SKILL-KD", "MerchantBench"],
+  },
+  {
     date: "2026.05",
     content:
       "Our paper Dynamic TMoE: A Drift-Aware Dynamic Mixture of Experts Framework for Non-Stationary Time Series Forecasting has been accepted to ICML 2026 as a poster!",
@@ -138,7 +154,109 @@ export const newsItems: NewsItem[] = [
 export const publications: Publication[] = [
   {
     title:
-      "Dynamic TMoE: A Drift-Aware Dynamic Mixture of Experts Framework for Non-Stationary Time Series Forecastin",
+      "POEM: Phase-Aware SO(2) Feature Rotation for Time Series Forecasting Under Periodicity Drift",
+    authors: [
+      "Jiawen Zhu",
+      "Shuhan Liu",
+      "Shengxuan Li",
+      "Qiming Shi",
+      "Di Weng",
+    ],
+    highlightedAuthors: ["Jiawen Zhu"],
+    correspondingAuthors: ["Di Weng"],
+    venueTag: "AAAI'27",
+    venue: "AAAI Conference on Artificial Intelligence",
+    year: "2027",
+    image: `${import.meta.env.BASE_URL}poem.png`,
+    links: [
+      {
+        label: "Paper",
+        icon: pdfIcon,
+        href: "https://arxiv.org/abs/2608.03630",
+      },
+      {
+        label: "Code",
+        icon: githubIcon,
+        href: "https://github.com/andone-07/POEM",
+      },
+    ],
+  },
+  {
+    title: "SKILL-KD: Contrastive Skill Distillation for LLM Agents",
+    authors: [
+      "Qiming Shi",
+      "Yibo Dou",
+      "Jiawen Zhu",
+      "Yulong Tao",
+      "Linbo Jin",
+      "Zhaolu Kang",
+      "Yunfan Zhou",
+      "Di Weng",
+    ],
+    highlightedAuthors: ["Jiawen Zhu"],
+    correspondingAuthors: ["Di Weng"],
+    venueTag: "arXiv",
+    venue: "Preprint",
+    year: "2026",
+    image: `${import.meta.env.BASE_URL}skill-kd.png`,
+    links: [
+      {
+        label: "Paper",
+        icon: pdfIcon,
+        href: "https://arxiv.org/abs/2607.28048",
+      },
+      {
+        label: "Hugging Face",
+        icon: huggingFaceIcon,
+        href: "https://huggingface.co/papers/2607.28048",
+      },
+    ],
+  },
+  {
+    title:
+      "MerchantBench: Benchmarking LLM Agents for Long-Term Coherence in E-Commerce Operations",
+    authors: [
+      "Qiming Shi",
+      "Yulong Tao",
+      "Linbo Jin",
+      "Zhaolu Kang",
+      "Yibo Dou",
+      "Jiawen Zhu",
+      "Tianjun Pan",
+      "Shaokang Fu",
+      "Chengyu Wang",
+      "Siyue Li",
+      "Yaping Cheng",
+      "Di Weng",
+      "Chengfu Huo",
+    ],
+    highlightedAuthors: ["Jiawen Zhu"],
+    correspondingAuthors: ["Linbo Jin", "Di Weng"],
+    venueTag: "arXiv",
+    venue: "Preprint",
+    year: "2026",
+    image: `${import.meta.env.BASE_URL}merchantbench.svg`,
+    links: [
+      {
+        label: "Paper",
+        icon: pdfIcon,
+        href: "https://arxiv.org/abs/2607.28956",
+      },
+      {
+        label: "Code",
+        icon: githubIcon,
+        href: "https://github.com/KhanCold/merchantbench",
+      },
+      {
+        label: "Hugging Face",
+        icon: huggingFaceIcon,
+        href: "https://huggingface.co/papers/2607.28956",
+      },
+    ],
+  },
+  {
+    title:
+      "Dynamic TMoE: A Drift-Aware Dynamic Mixture of Experts Framework for Non-Stationary Time Series Forecasting",
     authors: ["Jiawen Zhu", "Shuhan Liu", "Di Weng", "Yingcai Wu"],
     highlightedAuthors: ["Jiawen Zhu"],
     correspondingAuthors: ["Di Weng"],
