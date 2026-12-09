@@ -29,15 +29,7 @@
           </a>
         </figure>
         <div class="publication-info">
-          <h3 class="pub-title">
-            <a
-              :href="publication.paperHref"
-              class="pub-title-link"
-              target="_blank"
-              rel="noopener noreferrer"
-              >{{ publication.title }}</a
-            >
-          </h3>
+          <h3 class="pub-title">{{ publication.title }}</h3>
           <p class="pub-authors">
             <template
               v-for="(author, index) in publication.authors"
@@ -206,17 +198,6 @@ export default defineComponent({
   line-height: 1.5;
 }
 
-.pub-title-link {
-  color: inherit;
-  text-decoration: none;
-}
-
-.pub-title-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
-
-.pub-title-link:focus-visible,
 .link-item:focus-visible {
   outline: 2px solid var(--highlight-blue);
   outline-offset: 3px;
