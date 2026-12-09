@@ -16,7 +16,10 @@
         <span class="cn">({{ profile.chineseName }})</span>
         <img :src="profile.logo" alt="Zhejiang University" class="logo" />
       </div>
-      <p class="identity">{{ profile.affiliation }}</p>
+      <p class="identity">
+        {{ profile.affiliation.role }}
+        <strong>@ {{ profile.affiliation.institution }}</strong>
+      </p>
       <div class="direction" aria-label="Research interests">
         <template
           v-for="(area, index) in profile.researchAreas"

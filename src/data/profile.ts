@@ -61,7 +61,10 @@ export const profile = {
   chineseName: "朱甲文",
   avatarAlt: "Portrait of Jiawen Zhu",
   logo: zjuLogo,
-  affiliation: "PhD Student in Artificial Intelligence @ Zhejiang University",
+  affiliation: {
+    role: "PhD Student in Artificial Intelligence",
+    institution: "Zhejiang University",
+  },
   researchAreas: [
     { label: "Time Series Forecasting", icon: timeIcon },
     // { label: "Data Visualization", icon: visualizationIcon },
