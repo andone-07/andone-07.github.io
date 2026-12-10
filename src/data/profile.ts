@@ -39,6 +39,11 @@ export interface PublicationLink {
   icon: string;
 }
 
+export interface ServiceItem {
+  role: string;
+  venue: string;
+}
+
 export interface Publication {
   title: string;
   paperHref: string;
@@ -59,6 +64,17 @@ export const navItems: NavItem[] = [
   { id: "about", label: "About" },
   { id: "news", label: "News" },
   { id: "publication", label: "Publications" },
+];
+
+export const serviceItems: ServiceItem[] = [
+  {
+    role: "Conference Reviewer",
+    venue: "International Conference on Learning Representations (ICLR)",
+  },
+  {
+    role: "Journal Reviewer",
+    venue: "IEEE Internet of Things Journal (IoTJ)",
+  },
 ];
 
 export const profile = {

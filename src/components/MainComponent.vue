@@ -16,6 +16,9 @@
       <section id="publication" class="section section-tinted publication">
         <PublicationComponent />
       </section>
+      <section id="service" class="section section-tinted service">
+        <ServiceComponent />
+      </section>
     </main>
   </div>
 </template>
@@ -27,6 +30,7 @@ import IntroductionComponent from "./IntroductionComponent.vue";
 import NewsComponent from "./NewsComponent.vue";
 import PageHead from "./PageHead.vue";
 import PublicationComponent from "./PublicationComponent.vue";
+import ServiceComponent from "./ServiceComponent.vue";
 
 export default defineComponent({
   name: "MainComponent",
@@ -36,6 +40,7 @@ export default defineComponent({
     NewsComponent,
     PageHead,
     PublicationComponent,
+    ServiceComponent,
   },
 });
 </script>
